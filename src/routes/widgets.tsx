@@ -16,7 +16,7 @@ import {
   StepNumber,
   Text,
 } from "@/components/lc/atoms";
-import { clinicPackages, clinicServices, hero, howItWorks, marquee, portfolio, rvaas, testimonials, tracks } from "@/components/lc/content";
+import { hero, howItWorks, marquee, portfolio, researchServices, rvaas, rvaasPackages, testimonials } from "@/components/lc/content";
 import {
   ButtonGroup,
   CampaignCard,
@@ -149,7 +149,7 @@ function WidgetLibrary() {
           <Heading text="Molecules" level="h3" />
           <Item widget="LC Section Header" name="<SectionHeader align>">
             <div style={{ width: "100%" }}>
-              <SectionHeader badge="Selected work" title="Two tracks. One visual standard." description="Split layout header." />
+              <SectionHeader badge="Selected work" title="Research made unforgettable." description="Split layout header." />
             </div>
           </Item>
           <Item widget="LC Button Group · Trust Row" name="<ButtonGroup> <TrustRow>">
@@ -166,18 +166,18 @@ function WidgetLibrary() {
           </Item>
           <Item widget="LC Service Card · Track Card" name="<ServiceCard> <TrackCard>">
             <div className="lc-grow">
-              <ServiceCard {...clinicServices.items[0]!} />
+              <ServiceCard {...researchServices.items[0]!} />
             </div>
             <div className="lc-grow">
-              <TrackCard {...tracks.items[1]!} selected />
+              <TrackCard icon="flask" title="For Researchers" badge="R-VaaS" description="Turn papers into visuals people share and cite." linkLabel="Explore R-VaaS" theme="mint" selected />
             </div>
           </Item>
           <Item widget="LC Pricing Card" name="<PricingCard theme featured>">
             <div className="lc-grow">
-              <PricingCard {...clinicPackages.items[0]!} />
+              <PricingCard {...rvaasPackages.items[0]!} theme="rvaas" />
             </div>
             <div className="lc-grow">
-              <PricingCard {...clinicPackages.items[1]!} selected />
+              <PricingCard {...rvaasPackages.items[1]!} theme="rvaas" selected />
             </div>
           </Item>
           <Item widget="LC Process Step · Step Card" name="<ProcessStep> <StepCard>">

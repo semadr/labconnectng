@@ -14,7 +14,7 @@ export interface CampaignCardProps {
   href?: string | undefined;
 }
 
-export function CampaignCard({ tag, eyebrow, eyebrowIcon, title, body, ctaLabel, ctaSub, href = "#clinics" }: CampaignCardProps) {
+export function CampaignCard({ tag, eyebrow, eyebrowIcon, title, body, ctaLabel, ctaSub, href = "#packages" }: CampaignCardProps) {
   return (
     <article className="lc-campaign">
       <div className="lc-campaign__top">

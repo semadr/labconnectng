@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SelectionProvider } from "@/components/lc/selection";
 import {
-  ClinicPackages,
-  ClinicServices,
   FinalCta,
   Hero,
   HowItWorksSection,
   Portfolio,
+  ResearchServices,
   RvaasSection,
   SiteFooter,
   SiteHeader,
@@ -16,16 +15,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "LabConnect NG — Adverts for Health Businesses & R-VaaS for Researchers" },
+      { title: "LabConnect R-VaaS — Research Visibility for Academic Researchers" },
       {
         name: "description",
         content:
-          "Scroll-stopping adverts for labs, pharmacies, clinics and hospitals — plus R-VaaS, Research Visibility as a Service, that turns papers into visuals people share and cite.",
+          "R-VaaS turns academic papers into graphical abstracts, carousels, social cards and posters that people read, share and cite.",
       },
-      { property: "og:title", content: "LabConnect NG — Build the bridge to better health" },
+      { property: "og:title", content: "LabConnect R-VaaS — Your research deserves to be seen" },
       {
         property: "og:description",
-        content: "Medical advert designs for health businesses and Research Visibility as a Service (R-VaaS) for researchers.",
+        content: "Research Visibility as a Service for academic researchers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,8 +41,7 @@ function Index() {
         <main>
           <Hero />
           <TrustMarquee />
-          <ClinicServices />
-          <ClinicPackages />
+          <ResearchServices />
           <RvaasSection />
           <Portfolio />
           <HowItWorksSection />

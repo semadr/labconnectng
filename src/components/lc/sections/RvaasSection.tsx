@@ -54,7 +54,7 @@ export function RvaasProcess({ data = defaults.process }: { data?: typeof defaul
 
 /** Section widget: "LC R-VaaS Packages". */
 export function RvaasPackages({ data = pkgDefaults }: { data?: typeof pkgDefaults | undefined }) {
-  const { rvaasPackage, setRvaasPackage, setTrack } = useSelection();
+  const { rvaasPackage, setRvaasPackage } = useSelection();
   return (
     <PricingGrid
       {...data}
@@ -63,10 +63,7 @@ export function RvaasPackages({ data = pkgDefaults }: { data?: typeof pkgDefault
       ctaLabel="Choose this plan"
       ctaSelectedLabel="Selected — start with this plan"
       selectedId={rvaasPackage}
-      onSelect={(id) => {
-        setRvaasPackage(id);
-        setTrack("rvaas");
-      }}
+      onSelect={setRvaasPackage}
     />
   );
 }
@@ -80,7 +77,9 @@ export function RvaasSection() {
           <RvaasIntro />
           <RvaasProcess />
         </div>
-        <RvaasPackages />
+        <div id="packages">
+          <RvaasPackages />
+        </div>
       </div>
     </section>
   );

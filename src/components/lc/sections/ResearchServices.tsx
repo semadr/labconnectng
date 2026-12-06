@@ -1,10 +1,10 @@
-import { clinicServices as defaults } from "../content";
+import { researchServices as defaults } from "../content";
 import { SectionHeader, ServiceCard } from "../molecules";
 
 /** Section widget: "LC Services Grid" — Section Header + Service Card repeater. */
-export function ClinicServices({ data = defaults }: { data?: typeof defaults | undefined }) {
+export function ResearchServices({ data = defaults }: { data?: typeof defaults | undefined }) {
   return (
-    <section id="clinics" className="lc-section">
+    <section id="services" className="lc-section">
       <div className="lc-container">
         <SectionHeader badge={data.badge} title={data.title} highlight={data.highlight} description={data.description} />
         <div className="lc-grid lc-grid--4">

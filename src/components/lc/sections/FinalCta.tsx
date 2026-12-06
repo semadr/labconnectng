@@ -1,14 +1,12 @@
 import { DotGrid, Heading, LogoMark, Text } from "../atoms";
-import { clinicPackages, finalCta as defaults, rvaasPackages, whatsappLink } from "../content";
+import { finalCta as defaults, rvaasPackages, whatsappLink } from "../content";
 import { ButtonGroup, TrustRow } from "../molecules";
 import { useSelection } from "../selection";
 
-/** Section widget: "LC Final CTA" — two WhatsApp buttons that carry the chosen package. */
+/** Section widget: "LC Final CTA" — WhatsApp button that carry the chosen package. */
 export function FinalCta({ data = defaults }: { data?: typeof defaults | undefined }) {
-  const { clinicPackage, rvaasPackage } = useSelection();
-  const clinic = clinicPackages.items.find((p) => p.id === clinicPackage);
+  const { rvaasPackage } = useSelection();
   const research = rvaasPackages.items.find((p) => p.id === rvaasPackage);
-  const clinicMsg = `Hello LabConnect, I run a health business and I'd like to start with the ${clinic?.name} package (${clinic?.amount} ${clinic?.period}).`;
   const researchMsg = `Hello LabConnect, I am a researcher and I'd like to start R-VaaS with the ${research?.name} plan (${research?.amount} ${research?.period}).`;
   return (
     <section id="contact" className="lc-section">
@@ -26,12 +24,11 @@ export function FinalCta({ data = defaults }: { data?: typeof defaults | undefin
           <ButtonGroup
             align="center"
             buttons={[
-              { label: data.clinicLabel, href: whatsappLink(clinicMsg), external: true, variant: "light", size: "lg", icon: "arrow-right" },
-              { label: data.rvaasLabel, href: whatsappLink(researchMsg), external: true, variant: "accent", size: "lg" },
+              { label: data.buttonLabel, href: whatsappLink(researchMsg), external: true, variant: "accent", size: "lg", icon: "arrow-right" },
             ]}
           />
           <p className="lc-final-cta__summary" aria-live="polite">
-            Clinic track: <strong>{clinic?.name}</strong> · R-VaaS: <strong>{research?.name}</strong>
+            Selected plan: <strong>{research?.name}</strong> · {research?.amount} {research?.period}
           </p>
           <TrustRow items={data.trust} align="center" onDark />
         </div>

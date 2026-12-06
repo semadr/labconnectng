@@ -6,7 +6,6 @@
 import type { ButtonProps } from "./atoms";
 import type { CampaignCardProps, NavLink, PricingCardProps, StatItem, StepItem, TestimonialCardProps, TrustItem, WorkCardProps } from "./molecules";
 import type { ServiceCardProps } from "./molecules/ServiceCard";
-import type { TrackCardProps } from "./molecules/TrackCard";
 import type { MetricItem } from "./molecules/Stats";
 
 export const site = {
@@ -14,7 +13,7 @@ export const site = {
   /** Business WhatsApp number in international format, digits only (e.g. 2348012345678). Empty = WhatsApp lets the visitor pick a chat. */
   whatsappNumber: "2349025997196",
   copyright: "© 2026 LabConnect NG. All rights reserved.",
-  footerTagline: "Two services. One clear standard.",
+  footerTagline: "Research deserves to be seen.",
 };
 
 export function whatsappLink(message: string) {
@@ -24,8 +23,8 @@ export function whatsappLink(message: string) {
 
 export const nav: { links: NavLink[]; cta: ButtonProps } = {
   links: [
-    { label: "For Clinics", href: "#clinics" },
-    { label: "For Researchers", href: "#rvaas", accent: "(R-VaaS)" },
+    { label: "Services", href: "#services" },
+    { label: "How R-VaaS Works", href: "#rvaas" },
     { label: "Packages", href: "#packages" },
     { label: "Work", href: "#work" },
     { label: "Contact", href: "#contact" },
@@ -35,116 +34,53 @@ export const nav: { links: NavLink[]; cta: ButtonProps } = {
 
 export const hero = {
   badges: [
-    { label: "Design for Health & Research", variant: "outline" as const },
-    { label: "R-VaaS is now live", variant: "mint-soft" as const, icon: "sparkles" as const, dot: "live" as const },
+    { label: "Research Visibility as a Service", variant: "outline" as const },
+    { label: "For academic researchers", variant: "mint-soft" as const, icon: "sparkles" as const, dot: "live" as const },
   ],
-  title: "Your Clinic Saves Lives. Your Adverts Should Show It.",
-  highlight: ["Your Adverts Should Show It."],
+  title: "Your Research Deserves To Be Seen, Not Just Published.",
+  highlight: ["Seen, Not Just Published."],
   description:
-    "Too many excellent health businesses are ignored online. LabConnect NG turns your care, credibility and offers into adverts people notice, trust and act on.",
+    "R-VaaS turns your papers into graphical abstracts, carousels, social cards and posters that peers, funders and the public actually read, share and cite.",
   buttons: [
-    { label: "I run a Health Business", href: "#clinics", variant: "primary", size: "lg" },
-    { label: "I am a Researcher → R-VaaS", href: "#rvaas", variant: "outline", size: "lg" },
+    { label: "Choose a package", href: "#packages", variant: "primary", size: "lg" },
+    { label: "See how it works", href: "#rvaas", variant: "outline", size: "lg" },
   ] satisfies ButtonProps[],
   stats: [
-    { value: "200+", label: "Facilities supported" },
     { value: "100+", label: "Papers visualized" },
+    { value: "4", label: "Formats per paper" },
     { value: "48 hrs", label: "Fast first delivery" },
   ] satisfies StatItem[],
   campaign: {
-    tag: "Featured campaign",
-    eyebrow: "Your health, our priority",
-    eyebrowIcon: "stethoscope",
-    title: "Care that feels close. Service you can trust.",
-    body: "Same-week appointments · Experienced care team · A clinic that listens first.",
-    ctaLabel: "Book a visit today",
-    ctaSub: "Your health cannot wait.",
+    tag: "Graphical abstract",
+    eyebrow: "From manuscript to momentum",
+    eyebrowIcon: "flask",
+    title: "One paper. One story. Designed to be shared.",
+    body: "1 core message · 3 key findings · 1 visual hook people remember.",
+    ctaLabel: "Start with your paper",
+    ctaSub: "No design work needed from you.",
+    href: "#packages",
   } satisfies CampaignCardProps,
-  note: { icon: "flask" as const, title: "R-VaaS · Research Visibility", subtitle: "One paper. One story. Designed to be shared." },
+  note: { icon: "file" as const, title: "R-VaaS · Research Visibility", subtitle: "Seen, shared and cited — not shelved." },
 };
 
-export const tracks = {
-  eyebrow: "Choose your track",
-  title: "Two services. One clear starting point.",
-  description: "Pick the path that fits you. Each track has its own rhythm, deliverables and pricing.",
-  items: [
-    {
-      id: "clinic",
-      icon: "heart",
-      title: "For Health Businesses",
-      description: "Adverts that give labs, pharmacies, clinics and hospitals the status they have earned.",
-      linkLabel: "Explore clinic designs",
-      theme: "purple",
-      target: "#clinics",
-    },
-    {
-      id: "rvaas",
-      icon: "flask",
-      title: "For Researchers",
-      badge: "R-VaaS",
-      description: "Turn papers into visuals people understand, share and cite — through a repeatable process.",
-      linkLabel: "Explore R-VaaS",
-      theme: "mint",
-      target: "#rvaas",
-    },
-  ] satisfies Array<Omit<TrackCardProps, "selected" | "onSelect"> & { id: "clinic" | "rvaas"; target: string }>,
-};
+export const marquee = ["Graphical abstracts", "Research carousels", "Social cards", "Conference posters", "LinkedIn", "X / Twitter", "Citations"];
 
-export const marquee = ["Clinics", "Pharmacies", "Labs", "Hospitals", "Researchers", "Graphical abstracts", "Social campaigns"];
-
-export const clinicServices = {
-  badge: "Section A · For Health Businesses",
-  title: "Medical Advert Designs for Health Businesses",
-  highlight: "Health Businesses",
-  description:
-    "Labs, pharmacies, clinics and hospitals that have been ignored online get status on social media and on their website. We make your expertise visible — and your next patient's decision easier.",
+export const researchServices = {
+  badge: "What we make",
+  title: "Visuals that carry your research further",
+  highlight: "further",
+  description: "Every paper becomes one coherent visual system — built for journals, conferences and social feeds.",
   items: [
-    { icon: "megaphone", title: "Social Media Adverts", description: "Scroll-stopping designs that make your services easy to trust and easy to choose." },
-    { icon: "monitor", title: "Website Banners", description: "Clean, credible banners that turn a quick visit into an enquiry or booking." },
-    { icon: "share", title: "WhatsApp Status Packs", description: "Daily-ready visuals sized for status, so your community sees you again and again." },
-    { icon: "pen", title: "Promo Flyers", description: "Offers, screenings, openings and health campaigns — designed to be shared." },
+    { icon: "file", title: "Graphical Abstracts", description: "Your whole paper understood at a glance — ready for journals and conference slides." },
+    { icon: "share", title: "Research Carousels", description: "Swipeable slides that walk readers through the problem, method and result." },
+    { icon: "megaphone", title: "Social Cards", description: "Share-ready cards for LinkedIn and X that start real conversations about your work." },
+    { icon: "pen", title: "Conference Posters", description: "Bold hierarchy and one visual hook — readable from two metres away." },
   ] satisfies ServiceCardProps[],
 };
 
-export const clinicPackages = {
-  title: "Clinic packages",
-  highlight: "packages",
-  note: "Clear pricing. No hidden design fees.",
-  items: [
-    {
-      id: "spark",
-      badge: "Package 01",
-      name: "One-Off Spark",
-      amount: "₦15,000",
-      period: "one-time",
-      description: "A fast, polished first impression for a launch, offer, or announcement.",
-      features: ["3 custom advert designs", "48-hour delivery", "1 revision round", "Ready for WhatsApp + social"],
-    },
-    {
-      id: "weekly",
-      badge: "Most popular",
-      name: "Weekly Authority",
-      amount: "₦45,000",
-      period: "/ week",
-      description: "Stay visible every week — without chasing a designer or missing a post.",
-      features: ["10 designs every week", "Social + WhatsApp-ready formats", "Consistent brand styling", "Priority turnaround"],
-      featured: true,
-    },
-    {
-      id: "month",
-      badge: "Package 03",
-      name: "Month-End Dominance",
-      amount: "₦150,000",
-      period: "/ month",
-      description: "Own the month with a full campaign rhythm and a calendar that does the work.",
-      features: ["35+ designs", "Monthly content calendar", "Website banners included", "Campaign + promo flyers"],
-    },
-  ] satisfies PricingCardProps[],
-};
-
 export const rvaas = {
-  badge: "Section B · For Researchers",
-  subBadge: "A different service · Same design standard",
+  badge: "How it works",
+  subBadge: "A repeatable process",
   title: "R-VaaS — Research Visibility as a Service",
   highlight: "R-VaaS",
   quote: "“Your Research Deserves To Be Seen, Not Just Published.”",
@@ -211,12 +147,9 @@ export const rvaasPackages = {
 
 export const portfolio = {
   badge: "Selected work",
-  title: "Two tracks. One visual standard.",
-  description: "Clinic adverts build trust fast. Research visuals make complex ideas unforgettable. Explore both worlds.",
+  title: "Research made unforgettable.",
+  description: "Abstracts, carousels and posters that turn complex findings into ideas people remember.",
   items: [
-    { kind: "advert", theme: "purple", tag: "Clinic advert", tagVariant: "glass", title: "Free Health Screening Weekend", body: "Blood pressure · Blood sugar · General consultation", stripLabel: "Book your slot", stripNote: "Limited spaces →" },
-    { kind: "advert", theme: "lavender", tag: "Pharmacy promo", title: "Wellness essentials, delivered with care.", body: "Order today · Trusted pharmacists · Fast local delivery", stripLabel: "Shop the offer" },
-    { kind: "advert", theme: "night", tag: "Lab campaign", title: "Know your numbers. Protect your future.", body: "Full body check · Results in 24 hours · Confidential", stripLabel: "Book a test today →" },
     {
       kind: "abstract",
       theme: "mint",
@@ -238,21 +171,15 @@ export const portfolio = {
 export const howItWorks = {
   badge: "Simple by design",
   title: "How it works",
-  description: "Tell us what you need. We design it. You share it with confidence.",
+  description: "Send your paper. We design it. You share it with confidence.",
   steps: [
-    { number: "01", title: "Share your brief", description: "Tell us your service, paper, offer or goal — plus any brand colours, photos or key messages." },
+    { number: "01", title: "Share your brief", description: "Send your paper, key findings and figures — plus where you want it seen." },
     { number: "02", title: "We design it", description: "We craft a clean, on-brand visual system that is easy to understand and ready to share." },
-    { number: "03", title: "You get seen", description: "Post it, print it, or let R-VaaS schedule it. Your work reaches the people who need it." },
+    { number: "03", title: "You get seen", description: "Post it, print it, or let us schedule it. Your work reaches the people who need it." },
   ] satisfies StepItem[],
 };
 
 export const testimonials: TestimonialCardProps[] = [
-  {
-    quote: "Our adverts finally look like the standard of care we provide. Patients mention our posts before they even mention a referral.",
-    name: "Clinic Owner",
-    role: "Health business client · Weekly Authority",
-    initials: "CO",
-  },
   {
     quote: "R-VaaS turned a dense paper into a graphical abstract my network actually understood. The conversation started before the journal link did.",
     name: "PhD Candidate & Researcher",
@@ -261,14 +188,19 @@ export const testimonials: TestimonialCardProps[] = [
     tone: "dark",
     badge: "R-VaaS client",
   },
+  {
+    quote: "My conference poster finally drew a crowd. Colleagues asked for the carousel version to share with their teams.",
+    name: "Senior Lecturer",
+    role: "Researcher Growth plan",
+    initials: "SL",
+  },
 ];
 
 export const finalCta = {
   title: "Ready to be seen — for the right reasons?",
   highlight: "for the right reasons?",
-  description: "Choose your path and start your project. You will know exactly what you are getting, when it arrives, and how it helps you grow.",
-  clinicLabel: "I run a Health Business",
-  rvaasLabel: "I am a Researcher → R-VaaS",
+  description: "Pick your plan and start your project. You will know exactly what you are getting, when it arrives, and how it helps you grow.",
+  buttonLabel: "Start R-VaaS on WhatsApp",
   trust: [
     { icon: "badge-check", label: "Clear packages" },
     { icon: "calendar", label: "Fast turnaround" },
@@ -277,20 +209,24 @@ export const finalCta = {
 };
 
 export const footer = {
-  tagline: "Design that gives health businesses status — and gives research the visibility it deserves.",
+  tagline: "Research Visibility as a Service — giving academic work the visibility it deserves.",
   columns: [
     {
-      title: "Health Businesses",
-      links: clinicServices.items.map((s) => ({ label: s.title, href: "#clinics" })),
+      title: "What we make",
+      links: researchServices.items.map((s) => ({ label: s.title, href: "#services" })),
     },
     {
-      title: "Researchers · R-VaaS",
-      links: ["Graphical Abstracts", "Research Carousels", "Social Cards", "Conference Posters"].map((label) => ({ label, href: "#rvaas" })),
+      title: "R-VaaS",
+      links: [
+        { label: "How it works", href: "#rvaas" },
+        { label: "Packages", href: "#packages" },
+        { label: "Selected work", href: "#work" },
+      ],
     },
   ],
   cta: {
     title: "Start a project",
-    body: "Pick a track, choose a package, and tell us what you want the world to see.",
+    body: "Choose a package and tell us what you want the world to see.",
     button: { label: "Start Your Project", href: "#contact", size: "sm" } satisfies ButtonProps,
   },
 };

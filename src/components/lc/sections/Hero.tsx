@@ -1,9 +1,8 @@
 import { DotGrid, Heading, Pill, Text } from "../atoms";
 import { hero as defaults } from "../content";
 import { ButtonGroup, CampaignCard, FloatingNote, StatGroup } from "../molecules";
-import { TrackSelector } from "./TrackSelector";
 
-/** Section widget: "LC Hero (Clinic)" — badges, heading, text, buttons, stats, campaign card. */
+/** Section widget: "LC Hero" — badges, heading, text, buttons, stats, campaign card. */
 export function Hero({ data = defaults }: { data?: typeof defaults | undefined }) {
   return (
     <section id="top" className="lc-section--grid lc-hero">
@@ -26,7 +25,6 @@ export function Hero({ data = defaults }: { data?: typeof defaults | undefined }
             <FloatingNote {...data.note} className="lc-hero__note" />
           </div>
         </div>
-        <TrackSelector />
       </div>
     </section>
   );
