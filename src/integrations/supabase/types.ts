@@ -14,16 +14,147 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      deliverables: {
+        Row: {
+          created_at: string
+          file_path: string
+          id: string
+          label: string
+          order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_path: string
+          id?: string
+          label: string
+          order_id: string
+        }
+        Update: {
+          created_at?: string
+          file_path?: string
+          id?: string
+          label?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliverables_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          amount: string
+          brief: string
+          created_at: string
+          id: string
+          package_id: string
+          package_name: string
+          paper_path: string | null
+          paper_title: string
+          payment_ref: string | null
+          payment_status: string
+          period: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: string
+          brief?: string
+          created_at?: string
+          id?: string
+          package_id: string
+          package_name: string
+          paper_path?: string | null
+          paper_title: string
+          payment_ref?: string | null
+          payment_status?: string
+          period: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          amount?: string
+          brief?: string
+          created_at?: string
+          id?: string
+          package_id?: string
+          package_name?: string
+          paper_path?: string | null
+          paper_title?: string
+          payment_ref?: string | null
+          payment_status?: string
+          period?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          institution: string
+          orcid: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          institution?: string
+          orcid?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          institution?: string
+          orcid?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +281,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
