@@ -13,6 +13,7 @@
 @import "./styles/lc/atoms.css";
 @import "./styles/lc/molecules.css";
 @import "./styles/lc/sections.css";
+@import "./styles/lc/app.css";
 
 @custom-variant dark (&:is(.dark *));
 
