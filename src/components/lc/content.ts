@@ -29,7 +29,7 @@ export const nav: { links: NavLink[]; cta: ButtonProps } = {
     { label: "Work", href: "#work" },
     { label: "Contact", href: "#contact" },
   ],
-  cta: { label: "Start Your Project", href: "#contact", icon: "arrow-right", size: "sm" },
+  cta: { label: "Start Your Project", href: "/new-order", icon: "arrow-right", size: "sm" },
 };
 
 export const hero = {

@@ -24,7 +24,8 @@ export function FinalCta({ data = defaults }: { data?: typeof defaults | undefin
           <ButtonGroup
             align="center"
             buttons={[
-              { label: data.buttonLabel, href: whatsappLink(researchMsg), external: true, variant: "accent", size: "lg", icon: "arrow-right" },
+              { label: "Start online — upload your paper", href: `/new-order?pkg=${rvaasPackage}`, variant: "accent", size: "lg", icon: "arrow-right" },
+              { label: data.buttonLabel, href: whatsappLink(researchMsg), external: true, variant: "light", size: "lg" },
             ]}
           />
           <p className="lc-final-cta__summary" aria-live="polite">
